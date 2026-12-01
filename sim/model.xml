@@ -3,42 +3,152 @@
   <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast"/>
 
   <default>
-    <joint damping="0.2" armature="0.01" limited="true"/>
-    <geom contype="1" conaffinity="1" friction="0.8 0.005 0.0001"/>
-    <motor ctrllimited="true" ctrlrange="-1.5 1.5"/>
+    <joint damping="0.25" armature="0.01" limited="true"/>
+    <geom contype="1" conaffinity="1" friction="0.9 0.005 0.0001"/>
+    <motor ctrllimited="true" ctrlrange="-2.0 2.0"/>
   </default>
 
   <asset>
     <texture type="skybox" builtin="gradient" rgb1="0.85 0.9 0.95" rgb2="0.4 0.5 0.6" width="512" height="512"/>
     <texture name="grid" type="2d" builtin="checker" rgb1="0.2 0.25 0.3" rgb2="0.3 0.35 0.4" width="512" height="512"/>
     <material name="grid_mat" texture="grid" texrepeat="8 8" reflectance="0.1"/>
+    <material name="shell_white" rgba="0.94 0.95 0.96 1"/>
     <material name="petg_dark" rgba="0.18 0.20 0.24 1"/>
     <material name="accent_orange" rgba="0.92 0.42 0.12 1"/>
+    <material name="tpu_black" rgba="0.12 0.13 0.15 1"/>
+    <material name="metal_silver" rgba="0.75 0.78 0.82 1"/>
 
-    <!-- 自主参数化 CAD 导出网格 (原始单位 mm, scale=0.001 转为 m) -->
+    <!-- 100% 自主参数化 CAD 导出网格 (原始单位 mm, scale=0.001 转为 m) -->
     <mesh name="head_servo_bracket" file="head_servo_bracket.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="head_platform" file="head_platform.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="head_yaw" file="head_yaw.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="head_pitch" file="head_pitch.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="head_cover" file="head_cover.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="duck_jaw" file="duck_jaw.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="combine_11" file="combine_11.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="neck_link" file="neck_link.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="hd1910_dummy_body" file="hd1910_dummy_body.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="hd1910_dummy_horn" file="hd1910_dummy_horn.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="body_shell_left" file="body_shell_left.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="body_shell_right" file="body_shell_right.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="back_bone" file="back_bone.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="imu_mount" file="imu_mount.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="combine_12_13" file="combine_12_13.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="hip_yaw_support" file="hip_yaw_support.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="hip_holder_left" file="hip_holder_left.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="hip_holder_right" file="hip_holder_right.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="hip_roll" file="hip_roll.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="hip_roll_cap" file="hip_roll_cap.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="part_12" file="part_12.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="part_12_out_left" file="part_12_out_left.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="part_12_out_right" file="part_12_out_right.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="calf_link" file="calf_link.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="ankle_link_left" file="ankle_link_left.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="ankle_link_right" file="ankle_link_right.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="ankle_axis" file="ankle_axis.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="duck_sole_tpu" file="duck_sole_tpu.stl" scale="0.001 0.001 0.001"/>
   </asset>
 
   <worldbody>
     <light pos="0 0 1.5" dir="0 0 -1" directional="true"/>
     <geom name="floor" type="plane" size="2 2 0.05" material="grid_mat"/>
 
-    <body name="base_link" pos="0 0 0.25">
+    <!-- 躯干主刚体 -->
+    <body name="base_link" pos="0 0 0.22">
       <freejoint name="root"/>
-      <geom type="box" size="0.04 0.035 0.03" pos="-0.03 0 -0.02" mass="0.35" material="petg_dark"/>
+      <geom name="body_shell_left_geom" type="mesh" mesh="body_shell_left" mass="0.065" material="shell_white"/>
+      <geom name="body_shell_right_geom" type="mesh" mesh="body_shell_right" mass="0.065" material="shell_white"/>
+      <geom name="back_bone_geom" type="mesh" mesh="back_bone" pos="-0.029 0 0" mass="0.025" material="petg_dark"/>
+      <geom name="combine_12_13_geom" type="mesh" mesh="combine_12_13" pos="0 0 -0.015" mass="0.012" material="petg_dark"/>
+      <geom name="hip_yaw_support_geom" type="mesh" mesh="hip_yaw_support" pos="0.018 0 -0.024" mass="0.005" material="petg_dark"/>
+      <geom name="imu_mount_geom" type="mesh" mesh="imu_mount" pos="0.012 0 -0.022" mass="0.010" material="petg_dark"/>
+      <geom name="neck_link_geom" type="mesh" mesh="neck_link" pos="0.032 0 0.010" mass="0.002" material="petg_dark"/>
 
-      <!-- 头部三轴舵机主支架: 局部原点 (0,0,0) 已对齐主俯仰轴心 -->
-      <body name="head_bracket_body" pos="0.02 0 0.04">
-        <joint name="neck_pitch" type="hinge" pos="0 0 0" axis="0 1 0" range="-0.785 0.785"/>
-        <geom name="head_servo_bracket_geom" type="mesh" mesh="head_servo_bracket" mass="0.028" material="accent_orange"/>
+      <!-- 头部运动学链: 颈部 Yaw -> 颈部 Pitch -> 安装底板 + 头盖 + 仿生下巴 -->
+      <body name="head_yaw_body" pos="0.038 0 0.020">
+        <joint name="neck_yaw" type="hinge" pos="0 0 0" axis="0 0 1" range="-1.047 1.047"/>
+        <geom name="head_yaw_geom" type="mesh" mesh="head_yaw" mass="0.010" material="petg_dark"/>
 
-        <!-- 左侧 Roll 关节锚点 (直接由 CAD 常量自动计算) -->
-        <site name="head_roll_anchor" pos="0.001000 0.032500 -0.002800" size="0.003" rgba="0 1 0 1"/>
+        <body name="head_bracket_body" pos="0 0 0.0135">
+          <joint name="neck_pitch" type="hinge" pos="0 0 0" axis="0 1 0" range="-0.785 0.785"/>
+          <geom name="head_servo_bracket_geom" type="mesh" mesh="head_servo_bracket" mass="0.028" material="accent_orange"/>
+          <geom name="head_platform_geom" type="mesh" mesh="head_platform" pos="0 0 0.0043" mass="0.032" material="petg_dark"/>
+          <geom name="head_pitch_geom" type="mesh" mesh="head_pitch" pos="-0.02525 0 0" mass="0.008" material="petg_dark"/>
+          <geom name="head_cover_geom" type="mesh" mesh="head_cover" pos="-0.022 0 0.0108" mass="0.036" material="shell_white"/>
+          <geom name="combine_11_geom" type="mesh" mesh="combine_11" pos="0.001000 0.032500 -0.002800" mass="0.004" material="petg_dark"/>
+
+          <body name="duck_jaw_body" pos="-0.022 0 0.0075">
+            <joint name="jaw_pitch" type="hinge" pos="0 0 0" axis="0 1 0" range="-0.52 0.15"/>
+            <geom name="duck_jaw_geom" type="mesh" mesh="duck_jaw" mass="0.024" material="accent_orange"/>
+          </body>
+        </body>
+      </body>
+
+      <!-- 左腿运动学链: 髋部座 -> 髋侧摆 Roll -> 左大腿(内外双板) -> 小腿 -> 脚踝 -> TPU 大底 -->
+      <body name="left_hip_body" pos="0 0.028 -0.025">
+        <geom name="hip_holder_left_geom" type="mesh" mesh="hip_holder_left" mass="0.014" material="petg_dark"/>
+
+        <body name="left_hip_roll_body" pos="0 0.014 -0.010">
+          <joint name="left_hip_roll" type="hinge" pos="0 0 0" axis="1 0 0" range="-0.52 0.52"/>
+          <geom name="left_hip_roll_geom" type="mesh" mesh="hip_roll" mass="0.012" material="accent_orange"/>
+          <geom name="left_hip_cap_geom" type="mesh" mesh="hip_roll_cap" pos="0 0.001 0" mass="0.001" material="shell_white"/>
+
+          <!-- 左大腿内外夹板 (膝关节轴心在 Z=-0.042m, 内外板沿 Y 轴对称分布在 ±0.011m 处) -->
+          <geom name="left_thigh_inner_geom" type="mesh" mesh="part_12" pos="0 -0.011 -0.042" euler="3.14159 0 0" mass="0.004" material="petg_dark"/>
+          <geom name="left_thigh_outer_geom" type="mesh" mesh="part_12_out_left" pos="0 0.011 -0.042" euler="3.14159 0 0" mass="0.006" material="shell_white"/>
+
+          <body name="left_calf_body" pos="0 0 -0.042">
+            <joint name="left_knee_pitch" type="hinge" pos="0 0 0" axis="0 1 0" range="-1.20 1.20"/>
+            <geom name="left_calf_geom" type="mesh" mesh="calf_link" mass="0.016" material="petg_dark"/>
+
+            <body name="left_foot_body" pos="0 0 -0.042">
+              <joint name="left_ankle_pitch" type="hinge" pos="0 0 0" axis="0 1 0" range="-0.785 0.785"/>
+              <geom name="ankle_link_left_geom" type="mesh" mesh="ankle_link_left" mass="0.022" material="accent_orange"/>
+              <geom name="ankle_axis_left_geom" type="mesh" mesh="ankle_axis" pos="0 0.0162 0" mass="0.001" material="metal_silver"/>
+              <geom name="duck_sole_left_geom" type="mesh" mesh="duck_sole_tpu" pos="0 0 -0.0125" mass="0.014" material="tpu_black"/>
+            </body>
+          </body>
+        </body>
+      </body>
+
+            <!-- 右腿运动学链: 髋部座 -> 髋侧摆 Roll -> 右大腿(内外双板) -> 小腿 -> 脚踝 -> TPU 大底 -->
+      <body name="right_hip_body" pos="0 -0.028 -0.025">
+        <geom name="hip_holder_right_geom" type="mesh" mesh="hip_holder_right" mass="0.014" material="petg_dark"/>
+
+        <body name="right_hip_roll_body" pos="0 -0.014 -0.010">
+          <joint name="right_hip_roll" type="hinge" pos="0 0 0" axis="1 0 0" range="-0.52 0.52"/>
+          <geom name="right_hip_roll_geom" type="mesh" mesh="hip_roll" mass="0.012" material="accent_orange"/>
+          <geom name="right_hip_cap_geom" type="mesh" mesh="hip_roll_cap" pos="0 -0.001 0" mass="0.001" material="shell_white"/>
+
+          <!-- 右大腿内外夹板 (膝关节轴心在 Z=-0.042m, 内外板沿 Y 轴对称分布在 ±0.011m 处) -->
+          <geom name="right_thigh_inner_geom" type="mesh" mesh="part_12" pos="0 0.011 -0.042" euler="3.14159 0 0" mass="0.004" material="petg_dark"/>
+          <geom name="right_thigh_outer_geom" type="mesh" mesh="part_12_out_right" pos="0 -0.011 -0.042" euler="3.14159 0 0" mass="0.006" material="shell_white"/>
+
+          <body name="right_calf_body" pos="0 0 -0.042">
+            <joint name="right_knee_pitch" type="hinge" pos="0 0 0" axis="0 1 0" range="-1.20 1.20"/>
+            <geom name="right_calf_geom" type="mesh" mesh="calf_link" mass="0.016" material="petg_dark"/>
+
+            <body name="right_foot_body" pos="0 0 -0.042">
+              <joint name="right_ankle_pitch" type="hinge" pos="0 0 0" axis="0 1 0" range="-0.785 0.785"/>
+              <geom name="ankle_link_right_geom" type="mesh" mesh="ankle_link_right" mass="0.022" material="accent_orange"/>
+              <geom name="ankle_axis_right_geom" type="mesh" mesh="ankle_axis" pos="0 -0.0162 0" mass="0.001" material="metal_silver"/>
+              <geom name="duck_sole_right_geom" type="mesh" mesh="duck_sole_tpu" pos="0 0 -0.0125" mass="0.014" material="tpu_black"/>
+            </body>
+          </body>
+        </body>
       </body>
     </body>
   </worldbody>
 
   <actuator>
+    <motor name="neck_yaw_motor" joint="neck_yaw" gear="1"/>
     <motor name="neck_pitch_motor" joint="neck_pitch" gear="1"/>
+    <motor name="jaw_pitch_motor" joint="jaw_pitch" gear="1"/>
+    <motor name="left_hip_roll_motor" joint="left_hip_roll" gear="1"/>
+    <motor name="left_knee_motor" joint="left_knee_pitch" gear="1"/>
+    <motor name="left_ankle_motor" joint="left_ankle_pitch" gear="1"/>
+    <motor name="right_hip_roll_motor" joint="right_hip_roll" gear="1"/>
+    <motor name="right_knee_motor" joint="right_knee_pitch" gear="1"/>
+    <motor name="right_ankle_motor" joint="right_ankle_pitch" gear="1"/>
   </actuator>
 </mujoco>
