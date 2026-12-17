@@ -1,0 +1,64 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: sans-serif; background: #0f172a; color: #e2e8f0; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+header { height: 44px; background: #1e293b; border-bottom: 1px solid #334155; display: flex; align-items: center; padding: 0 14px; gap: 8px; }
+header h1 { font-size: 14px; margin: 0; color: #38bdf8; }
+button { background: #0284c7; color: #fff; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: 600; }
+button:hover { background: #0369a1; }
+button.sec { background: #334155; }
+button.snap { background: #059669; width: 100%; padding: 7px; margin-top: 4px; }
+.main { display: grid; grid-template-columns: 270px 1fr 290px; flex: 1; overflow: hidden; }
+.panel { background: #1e293b; border-right: 1px solid #334155; display: flex; flex-direction: column; overflow: hidden; }
+.panel.right { border-right: none; border-left: 1px solid #334155; padding: 10px; overflow-y: auto; }
+.sec-t { font-size: 11px; font-weight: 700; color: #94a3b8; padding: 8px 10px 4px; }
+.palette { padding: 4px 8px 8px; max-height: 40%; overflow-y: auto; border-bottom: 1px solid #334155; }
+details.cat { background: #0f172a; border: 1px solid #334155; border-radius: 5px; margin-bottom: 5px; padding: 4px 6px; }
+details.cat summary { font-size: 11px; font-weight: 700; color: #cbd5e1; cursor: pointer; user-select: none; }
+.cat-items { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+.chip { background: #1e293b; padding: 5px 4px; border-radius: 5px; font-size: 10px; cursor: pointer; border: 1px solid #475569; display: flex; flex-direction: column; align-items: center; text-align: center; transition: 0.15s; }
+.chip:hover { border-color: #38bdf8; background: #172554; transform: translateY(-1px); }
+/* .chip img { width: 78px; height: 56px; object-fit: contain; margin-bottom: 3px; pointer-events: none; } */
+.chip img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+.chip span { width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #e2e8f0; }
+.tree { flex: 1; overflow-y: auto; padding: 6px 8px; }
+.block { background: #0f172a; border-left: 3px solid #38bdf8; padding: 5px 8px; border-radius: 4px; margin-bottom: 4px; font-size: 11px; cursor: grab; display: flex; justify-content: space-between; }
+.block.active { background: #172554; border-left-color: #f59e0b; outline: 1px solid #f59e0b; }
+.trash { margin: 6px 8px 8px; padding: 12px; border: 2px dashed #475569; border-radius: 6px; text-align: center; font-size: 12px; color: #94a3b8; background: #0f172a; transition: 0.15s; }
+.trash.over { border-color: #f43f5e; background: #4c0519; color: #fda4af; transform: scale(1.02); }
+#vp { position: relative; width: 100%; height: 100%; background: #090d16; }
+.hud { position: absolute; bottom: 10px; left: 10px; background: rgba(15,23,42,0.8); padding: 5px 8px; border-radius: 4px; font-size: 11px; color: #94a3b8; pointer-events: none; }
+.hint { color: #64748b; font-size: 12px; margin-top: 30px; text-align: center; }
+.grp { background: #0f172a; padding: 8px; border-radius: 6px; margin-bottom: 8px; border: 1px solid #334155; }
+.grp label { display: block; font-size: 11px; color: #94a3b8; margin-bottom: 4px; }
+select, input[type=number] { width: 100%; background: #1e293b; color: #fff; border: 1px solid #475569; padding: 4px; border-radius: 4px; font-size: 12px; margin-bottom: 5px; }
+.ogrid { display: grid; grid-template-columns: 28px 1fr 1fr 1fr; gap: 4px; align-items: center; margin-bottom: 4px; font-size: 11px; }
+.ogrid button { padding: 4px 0; background: #334155; }
+.frow { display: grid; grid-template-columns: 20px 1fr 52px; gap: 5px; align-items: center; margin-bottom: 4px; font-size: 11px; }
+
+/* 防止主容器在窄窗口下横向溢出挤掉右侧栏 */
+html, body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+/* 允许中间 3D 视口在窗口变窄时弹性收缩，保住左右侧边栏 */
+#viewport, .viewport-wrap, main {
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+}
+
+/* 当浏览器窗口宽度小于 1100px（半屏/窄屏）时，自动收窄两侧栏并允许顶部工具栏换行 */
+@media (max-width: 1100px) {
+  .topbar, header {
+    flex-wrap: wrap !important;
+    height: auto !important;
+    gap: 6px !important;
+  }
+  #left-panel, .sidebar-left, #right-panel, .sidebar-right {
+    width: 230px !important;
+    min-width: 210px !important;
+  }
+}

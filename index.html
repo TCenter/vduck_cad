@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>VDuck Studio - 积木磁吸拼装台</title>
+<link rel="stylesheet" href="./studio.css?v=1797521473">
+<link rel="icon" href="data:,">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.js",
+    "three/addons/controls/OrbitControls.js": "./vendor/OrbitControls.js",
+    "three/addons/controls/TransformControls.js": "./vendor/TransformControls.js",
+    "three/addons/loaders/STLLoader.js": "./vendor/STLLoader.js"
+  }
+}
+</script>
+<!-- <script src="static_data.js"></script> -->
+<!-- <script>
+  if (!location.port) {
+    document.write('<script src="static_data.js"><\/script>');
+  }
+</script> -->
+  <script src="./static_data.js?v=1797521473"></script>
+</head>
+<body>
+<header>
+  <h1>🦆 VDuck Studio 积木磁吸拼装台</h1>
+  <button class="sec" onclick="undo()" title="Ctrl+Z">↩️ 撤销</button>
+  <button class="sec" onclick="redo()" title="Ctrl+Y">↪️ 重做</button>
+  <button id="modeBtn" class="sec" onclick="toggleMoveMode()">🔗 整块联动</button>
+  <button class="sec" onclick="exportProgress()">💾 保存进度</button>
+  <button class="sec" onclick="document.getElementById('loadFile').click()">📂 调入进度</button>
+  <input type="file" id="loadFile" accept=".json" style="display:none" onchange="importProgress(this)">
+  <button class="sec" onclick="reloadPreset()" title="丢弃当前修改，恢复手册初始预设">🔄 恢复预设</button>
+  <button class="sec" onclick="clearAll()">🧹 清空</button>
+  <button id="xrayBtn" class="sec" onclick="toggleXray()">👁️ 透视(T)</button>
+  <button onclick="saveAll()" style="margin-left:auto;">🚀 导出 model.xml</button>
+  <button class="sec" style="background:#0369a1;margin-left:auto;" onclick="showUserGuide()" title="查看快捷键、绿点拖动编辑、多选打包与吸附技巧">❓ 操作指南</button>
+</header>
+<div class="main">
+  <div class="panel">
+    <div class="sec-t">1. 零件积木库 (点击添加)</div>
+    <div class="palette" id="palette"></div>
+    <div class="sec-t">2. 装配积木树 (可拖动至下方垃圾桶删除)</div>
+    <div class="tree" id="tree"></div>
+    <div id="trash" class="trash">🗑️ 拖入积木到此处删除 (或按 Del)</div>
+  </div>
+  <div id="vp"><div class="hud">左键直接拖动零件 | 右键平移 | 滚轮缩放 | 绿点屏幕接近自动磁吸</div></div>
+  <div class="panel right" id="ins"><div class="hint">👈 点击零件开始搭建</div></div>
+  
+  <div id="loading-overlay" style="display:none; position:absolute; inset:0; background:rgba(15,23,42,0.78); backdrop-filter:blur(4px); z-index:50; flex-direction:column; align-items:center; justify-content:center; color:#f8fafc; font-family:system-ui,sans-serif; pointer-events:none;">
+    <div id="loading-text" style="font-size:14px; font-weight:600; margin-bottom:10px; letter-spacing:0.5px;">⏳ 正在加载 3D 零件网格...</div>
+    <div style="width:260px; height:8px; background:#1e293b; border-radius:99px; overflow:hidden; border:1px solid #334155;">
+      <div id="loading-bar" style="width:0%; height:100%; background:linear-gradient(90deg,#38bdf8,#3b82f6); transition:width 0.15s ease;"></div>
+    </div>
+  </div>
+
+</div>
+<script type="module" src="./studio.js?v=1797521473"></script>
+</body>
+</html>
