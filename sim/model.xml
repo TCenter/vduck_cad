@@ -2,200 +2,158 @@
   <compiler angle="radian" meshdir="." autolimits="true" />
   <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast" />
   <default>
-    <joint damping="0.25" armature="0.01" limited="true" />
+    <joint damping="0.30" armature="0.012" limited="true" />
     <geom contype="0" conaffinity="0" group="1" />
     <default class="collision">
-      <geom contype="1" conaffinity="1" group="3" friction="0.9 0.005 0.0001" />
+      <geom contype="1" conaffinity="1" group="3" friction="0.95 0.005 0.0001" />
     </default>
-    <motor ctrllimited="true" ctrlrange="-2.0 2.0" />
+    <motor ctrllimited="true" ctrlrange="-1.8 1.8" />
   </default>
   <asset>
     <texture type="skybox" builtin="gradient" rgb1="0.85 0.9 0.95" rgb2="0.4 0.5 0.6" width="512" height="512" />
     <texture name="grid" type="2d" builtin="checker" rgb1="0.2 0.25 0.3" rgb2="0.3 0.35 0.4" width="512" height="512" />
     <material name="grid_mat" texture="grid" texrepeat="8 8" reflectance="0.1" />
-    <mesh name="ankle_link_left" file="ankle_link_left.stl" scale="0.001 0.001 0.001" />
-    <mesh name="ankle_link_right" file="ankle_link_right.stl" scale="0.001 0.001 0.001" />
-    <mesh name="back_bone_ac" file="back_bone_ac.stl" scale="0.001 0.001 0.001" />
-    <mesh name="back_bone_bracket" file="back_bone_bracket.stl" scale="0.001 0.001 0.001" />
+    <material name="shell_white" rgba="0.94 0.95 0.96 1" />
+    <material name="petg_dark" rgba="0.18 0.20 0.24 1" />
+    <material name="accent_orange" rgba="0.92 0.42 0.12 1" />
+    <material name="tpu_black" rgba="0.12 0.13 0.15 1" />
+    <material name="metal_silver" rgba="0.75 0.78 0.82 1" />
+    <mesh name="head_servo_bracket_wire" file="head_servo_bracket_wire.stl" scale="0.001 0.001 0.001" />
+    <mesh name="head_platform" file="head_platform.stl" scale="0.001 0.001 0.001" />
+    <mesh name="head_yaw" file="head_yaw.stl" scale="0.001 0.001 0.001" />
+    <mesh name="head_pitch" file="head_pitch.stl" scale="0.001 0.001 0.001" />
+    <mesh name="head_cover" file="head_cover.stl" scale="0.001 0.001 0.001" />
+    <mesh name="duck_jaw" file="duck_jaw.stl" scale="0.001 0.001 0.001" />
+    <mesh name="duck_jaw_pad" file="duck_jaw_pad.stl" scale="0.001 0.001 0.001" />
+    <mesh name="head_gasket_upper" file="head_gasket_upper.stl" scale="0.001 0.001 0.001" />
+    <mesh name="head_gasket_lower" file="head_gasket_lower.stl" scale="0.001 0.001 0.001" />
+    <mesh name="combine_11" file="combine_11.stl" scale="0.001 0.001 0.001" />
+    <mesh name="neck_link" file="neck_link.stl" scale="0.001 0.001 0.001" />
+    <mesh name="hd1910_dummy_body" file="hd1910_dummy_body.stl" scale="0.001 0.001 0.001" />
+    <mesh name="hd1910_dummy_horn" file="hd1910_dummy_horn.stl" scale="0.001 0.001 0.001" />
     <mesh name="body_shell_left" file="body_shell_left.stl" scale="0.001 0.001 0.001" />
     <mesh name="body_shell_right" file="body_shell_right.stl" scale="0.001 0.001 0.001" />
-    <mesh name="calf_link" file="calf_link.stl" scale="0.001 0.001 0.001" />
-    <mesh name="duck_jaw" file="duck_jaw.stl" scale="0.001 0.001 0.001" />
+    <mesh name="back_bone_acb" file="back_bone_acb.stl" scale="0.001 0.001 0.001" />
+    <mesh name="imu_mount" file="imu_mount.stl" scale="0.001 0.001 0.001" />
     <mesh name="duck_npf_mount" file="duck_npf_mount.stl" scale="0.001 0.001 0.001" />
-    <mesh name="duck_sole_tpu" file="duck_sole_tpu.stl" scale="0.001 0.001 0.001" />
-    <mesh name="hd1910_dummy_body" file="hd1910_dummy_body.stl" scale="0.001 0.001 0.001" />
-    <mesh name="head_cover" file="head_cover.stl" scale="0.001 0.001 0.001" />
-    <mesh name="head_pitch" file="head_pitch.stl" scale="0.001 0.001 0.001" />
-    <mesh name="head_platform" file="head_platform.stl" scale="0.001 0.001 0.001" />
-    <mesh name="head_servo_bracket_wire" file="head_servo_bracket_wire.stl" scale="0.001 0.001 0.001" />
-    <mesh name="head_yaw" file="head_yaw.stl" scale="0.001 0.001 0.001" />
+    <mesh name="npf550_dummy" file="npf550_dummy.stl" scale="0.001 0.001 0.001" />
+    <mesh name="hip_yaw_support" file="hip_yaw_support.stl" scale="0.001 0.001 0.001" />
     <mesh name="hip_holder_left" file="hip_holder_left.stl" scale="0.001 0.001 0.001" />
     <mesh name="hip_holder_right" file="hip_holder_right.stl" scale="0.001 0.001 0.001" />
     <mesh name="hip_roll" file="hip_roll.stl" scale="0.001 0.001 0.001" />
     <mesh name="hip_roll_cap" file="hip_roll_cap.stl" scale="0.001 0.001 0.001" />
-    <mesh name="hip_yaw_support" file="hip_yaw_support.stl" scale="0.001 0.001 0.001" />
-    <mesh name="imu_mount" file="imu_mount.stl" scale="0.001 0.001 0.001" />
-    <mesh name="neck_link" file="neck_link.stl" scale="0.001 0.001 0.001" />
-    <mesh name="npf550_dummy" file="npf550_dummy.stl" scale="0.001 0.001 0.001" />
     <mesh name="part_12" file="part_12.stl" scale="0.001 0.001 0.001" />
     <mesh name="part_12_out_left" file="part_12_out_left.stl" scale="0.001 0.001 0.001" />
     <mesh name="part_12_out_right" file="part_12_out_right.stl" scale="0.001 0.001 0.001" />
+    <mesh name="calf_link" file="calf_link.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ankle_link_left" file="ankle_link_left.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ankle_link_right" file="ankle_link_right.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ankle_axis" file="ankle_axis.stl" scale="0.001 0.001 0.001" />
+    <mesh name="duck_sole_tpu" file="duck_sole_tpu.stl" scale="0.001 0.001 0.001" />
   </asset>
   <worldbody>
     <light pos="0 0 1.5" dir="0 0 -1" directional="true" />
     <geom name="floor" type="plane" size="2 2 0.05" material="grid_mat" class="collision" />
-    <body name="trunk_shell_L" pos="0.000000 0.000000 0.165000" euler="0.00000 0.00000 0.00000">
+    <body name="trunk_base" pos="0 0 0.165">
       <freejoint name="root" />
-      <geom name="trunk_shell_L_geom" type="mesh" mesh="body_shell_left" mass="0.065" rgba="0.94 0.95 0.96 1" />
-      <body name="trunk_shell_R" pos="0.000000 0.000000 0.000000" euler="0.00000 0.00000 0.00000">
-        <geom name="trunk_shell_R_geom" type="mesh" mesh="body_shell_right" mass="0.065" rgba="0.94 0.95 0.96 1" />
-      </body>
-      <body name="rear_back_bone" pos="-0.029000 0.000000 0.000000" euler="0.00000 0.00000 0.00000">
-        <geom name="rear_back_bone_geom" type="mesh" mesh="back_bone_ac" mass="0.022" rgba="0.94 0.95 0.96 1" />
-        <body name="rear_back_bracket" pos="0.000000 0.000000 0.000000" euler="0.00000 0.00000 0.00000">
-          <geom name="rear_back_bracket_geom" type="mesh" mesh="back_bone_bracket" mass="0.015" rgba="0.18 0.20 0.24 1" />
-          <body name="npf_mount" pos="-0.019800 0.000000 -0.001500" euler="0.00000 0.00000 0.00000">
-            <geom name="npf_mount_geom" type="mesh" mesh="duck_npf_mount" mass="0.015" rgba="0.94 0.95 0.96 1" />
-            <body name="npf550_battery" pos="-0.002000 0.000000 0.000000" euler="0.00000 0.00000 0.00000">
-              <geom name="npf550_battery_geom" type="mesh" mesh="npf550_dummy" mass="0.1" rgba="0.15 0.16 0.18 1" />
-            </body>
-          </body>
-        </body>
-      </body>
-      <body name="imu_base_mount" pos="0.012000 0.000000 -0.021000" euler="0.00000 0.00000 0.00000">
-        <geom name="imu_base_mount_geom" type="mesh" mesh="imu_mount" mass="0.01" rgba="0.94 0.95 0.96 1" />
-      </body>
-      <body name="hip_yaw_plate" pos="0.006000 0.000000 -0.024000" euler="0.00000 -1.57080 0.00000">
-        <geom name="hip_yaw_plate_geom" type="mesh" mesh="hip_yaw_support" mass="0.005" rgba="0.18 0.20 0.24 1" />
-      </body>
-      <body name="servo_10_L_yaw" pos="0.006000 0.017500 -0.012000" euler="0.00000 0.00000 0.00000">
-        <geom name="servo_10_L_yaw_geom" type="mesh" mesh="hd1910_dummy_body" mass="0.012" rgba="0.15 0.16 0.18 1" />
-      </body>
-      <body name="servo_20_R_yaw" pos="0.006000 -0.017500 -0.012000" euler="0.00000 0.00000 0.00000">
-        <geom name="servo_20_R_yaw_geom" type="mesh" mesh="hd1910_dummy_body" mass="0.012" rgba="0.15 0.16 0.18 1" />
-      </body>
-      <body name="neck_pitch_joint" pos="0.022000 0.000000 0.026000" euler="0.00000 0.00000 0.00000">
-        <joint name="neck_pitch_joint_joint" type="hinge" pos="0 0 0" axis="0 1 0" range="-1.2 1.2" />
-        <geom name="neck_pitch_joint_geom" type="mesh" mesh="head_pitch" mass="0.008" rgba="0.18 0.20 0.24 1" />
-        <body name="servo_30_neck_pitch" pos="0.000000 0.000000 0.000000" euler="-1.57080 0.00000 -1.57080">
-          <geom name="servo_30_neck_pitch_geom" type="mesh" mesh="hd1910_dummy_body" mass="0.012" rgba="0.15 0.16 0.18 1" />
-        </body>
-        <body name="neck_link_L" pos="0.000000 0.012500 0.013000" euler="0.00000 0.00000 1.57080">
-          <geom name="neck_link_L_geom" type="mesh" mesh="neck_link" mass="0.002" rgba="0.94 0.95 0.96 1" />
-        </body>
-        <body name="neck_link_R" pos="0.000000 -0.012500 0.013000" euler="0.00000 0.00000 1.57080">
-          <geom name="neck_link_R_geom" type="mesh" mesh="neck_link" mass="0.002" rgba="0.94 0.95 0.96 1" />
-        </body>
-        <body name="servo_31_head_pitch" pos="0.000000 0.000000 0.026000" euler="-1.57080 0.00000 1.57080">
-          <geom name="servo_31_head_pitch_geom" type="mesh" mesh="hd1910_dummy_body" mass="0.012" rgba="0.15 0.16 0.18 1" />
-        </body>
-        <body name="head_yaw_u" pos="0.000000 0.000000 0.038000" euler="0.00000 0.00000 0.00000">
-          <joint name="head_yaw_u_joint" type="hinge" pos="0 0 0" axis="0 0 1" range="-1.2 1.2" />
-          <geom name="head_yaw_u_geom" type="mesh" mesh="head_yaw" mass="0.01" rgba="0.94 0.95 0.96 1" />
-          <body name="servo_32_head_roll" pos="0.000000 0.000000 0.013500" euler="0.00000 1.57080 0.00000">
-            <geom name="servo_32_head_roll_geom" type="mesh" mesh="hd1910_dummy_body" mass="0.012" rgba="0.15 0.16 0.18 1" />
-          </body>
-          <body name="head_bracket_top" pos="0.000000 0.000000 0.013500" euler="0.00000 0.00000 0.00000">
-            <joint name="head_bracket_top_joint" type="hinge" pos="0 0 0" axis="1 0 0" range="-1.2 1.2" />
-            <geom name="head_bracket_top_geom" type="mesh" mesh="head_servo_bracket_wire" mass="0.028" rgba="0.92 0.42 0.12 1" />
-            <body name="head_platform_base" pos="0.000000 0.000000 0.000000" euler="0.00000 0.00000 0.00000">
-              <geom name="head_platform_base_geom" type="mesh" mesh="head_platform" mass="0.032" rgba="0.18 0.20 0.24 1" />
-            </body>
-            <body name="head_top_cover" pos="-0.003100 0.000000 0.000000" euler="0.00000 0.00000 0.00000">
-              <geom name="head_top_cover_geom" type="mesh" mesh="head_cover" mass="0.036" rgba="0.94 0.95 0.96 1" />
-            </body>
-            <body name="head_lower_jaw" pos="0.001000 0.000000 0.002800" euler="0.00000 0.00000 0.00000">
-              <joint name="head_lower_jaw_joint" type="hinge" pos="0 0 0" axis="0 1 0" range="-1.2 1.2" />
-              <geom name="head_lower_jaw_geom" type="mesh" mesh="duck_jaw" mass="0.024" rgba="0.92 0.42 0.12 1" />
-            </body>
-            <body name="servo_33_head_aux" pos="0.000000 0.012000 -0.002000" euler="-1.57080 0.00000 3.14159">
-              <geom name="servo_33_head_aux_geom" type="mesh" mesh="hd1910_dummy_body" mass="0.012" rgba="0.15 0.16 0.18 1" />
-            </body>
-            <body name="servo_34_jaw" pos="0.022000 -0.014000 -0.003500" euler="1.57080 0.00000 3.14159">
-              <geom name="servo_34_jaw_geom" type="mesh" mesh="hd1910_dummy_body" mass="0.012" rgba="0.15 0.16 0.18 1" />
-            </body>
-          </body>
-        </body>
-      </body>
-      <body name="L_hip_holder" pos="0.006000 0.017500 -0.036000" euler="0.00000 0.00000 0.00000">
-        <joint name="L_hip_holder_joint" type="hinge" pos="0 0 0" axis="0 0 1" range="-1.2 1.2" />
-        <geom name="L_hip_holder_geom" type="mesh" mesh="hip_holder_left" mass="0.014" rgba="0.94 0.95 0.96 1" />
-        <body name="servo_11_L_roll" pos="0.000000 0.014000 0.000000" euler="0.00000 1.57080 -1.57080">
-          <geom name="servo_11_L_roll_geom" type="mesh" mesh="hd1910_dummy_body" mass="0.012" rgba="0.15 0.16 0.18 1" />
-        </body>
-        <body name="L_hip_roll_arm" pos="0.000000 0.030500 0.000000" euler="0.00000 0.00000 0.00000">
-          <joint name="L_hip_roll_arm_joint" type="hinge" pos="0 0 0" axis="1 0 0" range="-1.2 1.2" />
-          <geom name="L_hip_roll_arm_geom" type="mesh" mesh="hip_roll" mass="0.012" rgba="0.18 0.20 0.24 1" />
-          <body name="L_hip_cap" pos="0.000000 0.001000 0.000000" euler="0.00000 0.00000 0.00000">
-            <geom name="L_hip_cap_geom" type="mesh" mesh="hip_roll_cap" mass="0.001" rgba="0.94 0.95 0.96 1" />
-          </body>
-          <body name="L_thigh_inner" pos="0.000000 0.005300 -0.052000" euler="0.00000 0.00000 0.00000">
-            <joint name="L_thigh_inner_joint" type="hinge" pos="0 0 0" axis="0 1 0" range="-1.2 1.2" />
-            <geom name="L_thigh_inner_geom" type="mesh" mesh="part_12" mass="0.004" rgba="0.18 0.20 0.24 1" />
-            <body name="L_thigh_outer" pos="0.000000 0.017900 0.042000" euler="0.00000 0.00000 0.00000">
-              <geom name="L_thigh_outer_geom" type="mesh" mesh="part_12_out_left" mass="0.006" rgba="0.94 0.95 0.96 1" />
-            </body>
-            <body name="servo_12_L_pitch" pos="0.000000 0.008200 0.042000" euler="-1.57080 0.00000 1.57080">
-              <geom name="servo_12_L_pitch_geom" type="mesh" mesh="hd1910_dummy_body" mass="0.012" rgba="0.15 0.16 0.18 1" />
-            </body>
-            <body name="servo_13_L_knee" pos="0.000000 0.008200 0.000000" euler="-1.57080 0.00000 -1.57080">
-              <geom name="servo_13_L_knee_geom" type="mesh" mesh="hd1910_dummy_body" mass="0.012" rgba="0.15 0.16 0.18 1" />
-            </body>
-            <body name="L_calf" pos="0.000000 0.021700 0.000000" euler="3.14159 0.00000 0.00000">
-              <joint name="L_calf_joint" type="hinge" pos="0 0 0" axis="0 1 0" range="-1.2 1.2" />
-              <geom name="L_calf_geom" type="mesh" mesh="calf_link" mass="0.016" rgba="0.94 0.95 0.96 1" />
-            </body>
-            <body name="servo_14_L_ankle" pos="0.000000 0.008200 -0.042000" euler="1.57080 0.00000 1.57080">
-              <geom name="servo_14_L_ankle_geom" type="mesh" mesh="hd1910_dummy_body" mass="0.012" rgba="0.15 0.16 0.18 1" />
-            </body>
-            <body name="L_ankle_foot" pos="0.000000 0.008200 -0.042000" euler="0.00000 0.00000 0.00000">
-              <joint name="L_ankle_foot_joint" type="hinge" pos="0 0 0" axis="0 1 0" range="-1.2 1.2" />
-              <geom name="L_ankle_foot_geom" type="mesh" mesh="ankle_link_left" mass="0.022" rgba="0.92 0.42 0.12 1" />
-              <body name="L_sole_tpu" pos="0.000000 0.000000 -0.012500" euler="0.00000 0.00000 0.00000">
-                <geom name="L_sole_tpu_geom" type="mesh" mesh="duck_sole_tpu" mass="0.014" rgba="0.85 0.45 0.55 1" />
-                <geom name="L_sole_tpu_col" type="box" size="0.027 0.020 0.008" pos="0.007 0 -0.0085" rgba="1 1 1 0" class="collision" />
+      <site name="imu_site" pos="0.012 0 -0.018" size="0.004" />
+      <geom name="body_shell_left_geom" type="mesh" mesh="body_shell_left" pos="0 0 0" mass="0.068" material="shell_white" />
+      <geom name="body_shell_right_geom" type="mesh" mesh="body_shell_right" pos="0 0 0" mass="0.068" material="shell_white" />
+      <geom name="back_bone_geom" type="mesh" mesh="back_bone_acb" pos="-0.029 0 0" mass="0.032" material="petg_dark" />
+      <geom name="imu_mount_geom" type="mesh" mesh="imu_mount" pos="0.012 0 -0.021" mass="0.010" material="petg_dark" />
+      <geom name="hip_yaw_support_geom" type="mesh" mesh="hip_yaw_support" pos="0.006 0 -0.024" mass="0.005" material="petg_dark" />
+      <geom name="duck_npf_mount_geom" type="mesh" mesh="duck_npf_mount" pos="-0.0450 0 0.002" mass="0.015" material="petg_dark" />
+      <geom name="npf550_battery_geom" type="mesh" mesh="npf550_dummy" pos="-0.0560 0 0.002" mass="0.100" material="tpu_black" />
+      <geom name="servo_left_hip_yaw" type="mesh" mesh="hd1910_dummy_body" pos="0.006 0.0175 -0.010" mass="0.012" material="tpu_black" />
+      <geom name="servo_right_hip_yaw" type="mesh" mesh="hd1910_dummy_body" pos="0.006 -0.0175 -0.010" mass="0.012" material="tpu_black" />
+      <geom name="radxa_board_mass" type="mesh" mesh="imu_mount" pos="-0.036 0 0.002" mass="0.022" material="tpu_black" />
+      <geom name="trunk_col" type="box" size="0.032 0.034 0.026" pos="0.002 0 0.004" mass="0.050" rgba="1 1 1 0" class="collision" />
+      <body name="neck" pos="0.026 0 0.022">
+        <joint name="neck_pitch" type="hinge" pos="0 0 0" axis="0 1 0" range="-0.45 0.80" />
+        <geom name="neck_link_left" type="mesh" mesh="neck_link" pos="0 0.012 0.012" mass="0.002" material="petg_dark" />
+        <geom name="neck_link_right" type="mesh" mesh="neck_link" pos="0 -0.012 0.012" mass="0.002" material="petg_dark" />
+        <geom name="servo_neck_pitch" type="mesh" mesh="hd1910_dummy_body" pos="0 0 0.010" mass="0.012" material="tpu_black" />
+        <body name="neck_pitch_body" pos="0 0 0.025">
+          <joint name="head_pitch" type="hinge" pos="0 0 0" axis="0 1 0" range="-0.65 0.75" />
+          <geom name="head_pitch_geom" type="mesh" mesh="head_pitch" mass="0.008" material="petg_dark" />
+          <geom name="servo_head_pitch" type="mesh" mesh="hd1910_dummy_body" pos="0 0 0.010" mass="0.012" material="tpu_black" />
+          <body name="head_yaw_body" pos="0.018 0 0.0145">
+            <joint name="head_yaw" type="hinge" pos="0 0 0" axis="0 0 1" range="-1.047 1.047" />
+            <geom name="head_yaw_geom" type="mesh" mesh="head_yaw" mass="0.010" material="petg_dark" />
+            <geom name="servo_head_yaw" type="mesh" mesh="hd1910_dummy_body" pos="0 0 0.010" mass="0.012" material="tpu_black" />
+            <body name="head_assembly" pos="0.018 0 0.0135">
+              <joint name="head_roll" type="hinge" pos="0 0 0" axis="1 0 0" range="-0.52 0.52" />
+              <geom name="head_servo_bracket_geom" type="mesh" mesh="head_servo_bracket_wire" pos="0 0 0" mass="0.028" material="accent_orange" />
+              <geom name="head_platform_geom" type="mesh" mesh="head_platform" pos="0 0 0.0043" mass="0.032" material="petg_dark" />
+              <geom name="head_cover_geom" type="mesh" mesh="head_cover" pos="0.034 0 0.0108" mass="0.036" material="shell_white" />
+              <geom name="head_gasket_upper_geom" type="mesh" mesh="head_gasket_upper" pos="0.043 0 -0.001" mass="0.004" material="tpu_black" />
+              <geom name="servo_head_roll" type="mesh" mesh="hd1910_dummy_body" pos="0 0 -0.003" mass="0.012" material="tpu_black" />
+              <geom name="servo_jaw" type="mesh" mesh="hd1910_dummy_body" pos="0.001 -0.026 -0.003" mass="0.012" material="tpu_black" />
+              <geom name="head_col" type="box" size="0.042 0.032 0.024" pos="0.015 0 0.020" mass="0.020" rgba="1 1 1 0" class="collision" />
+              <body name="jaw_body" pos="0.001 0 0.0028">
+                <joint name="jaw_pitch" type="hinge" pos="0 0 0" axis="0 1 0" range="0.0 0.55" />
+                <geom name="duck_jaw_geom" type="mesh" mesh="duck_jaw" pos="0 0 0" mass="0.022" material="accent_orange" />
+                <geom name="duck_jaw_pad_geom" type="mesh" mesh="duck_jaw_pad" pos="0.043 0 -0.0145" mass="0.005" material="tpu_black" />
               </body>
             </body>
           </body>
         </body>
       </body>
-      <body name="R_hip_holder" pos="0.006000 -0.017500 -0.036000" euler="0.00000 0.00000 0.00000">
-        <joint name="R_hip_holder_joint" type="hinge" pos="0 0 0" axis="0 0 1" range="-1.2 1.2" />
-        <geom name="R_hip_holder_geom" type="mesh" mesh="hip_holder_right" mass="0.014" rgba="0.94 0.95 0.96 1" />
-        <body name="servo_21_R_roll" pos="0.000000 -0.014000 0.000000" euler="0.00000 1.57080 1.57080">
-          <geom name="servo_21_R_roll_geom" type="mesh" mesh="hd1910_dummy_body" mass="0.012" rgba="0.15 0.16 0.18 1" />
-        </body>
-        <body name="R_hip_roll_arm" pos="0.000000 -0.030500 0.000000" euler="0.00000 0.00000 0.00000">
-          <joint name="R_hip_roll_arm_joint" type="hinge" pos="0 0 0" axis="1 0 0" range="-1.2 1.2" />
-          <geom name="R_hip_roll_arm_geom" type="mesh" mesh="hip_roll" mass="0.012" rgba="0.18 0.20 0.24 1" />
-          <body name="R_hip_cap" pos="0.000000 -0.001000 0.000000" euler="0.00000 0.00000 0.00000">
-            <geom name="R_hip_cap_geom" type="mesh" mesh="hip_roll_cap" mass="0.001" rgba="0.94 0.95 0.96 1" />
+      <body name="left_hip_yaw_body" pos="0.006 0.0180 -0.025">
+        <joint name="left_hip_yaw" type="hinge" pos="0 0 0" axis="0 0 1" range="-0.785 0.785" />
+        <geom name="hip_holder_left_geom" type="mesh" mesh="hip_holder_left" pos="0 0 -0.012" mass="0.014" material="petg_dark" />
+        <geom name="combine_11_left_geom" type="mesh" mesh="combine_11" pos="0 0 -0.002" mass="0.004" material="petg_dark" />
+        <geom name="servo_left_hip_roll" type="mesh" mesh="hd1910_dummy_body" pos="0 0 0" mass="0.012" material="tpu_black" />
+        <body name="left_hip_roll_body" pos="0 0.0140 -0.014">
+          <joint name="left_hip_roll" type="hinge" pos="0 0 0" axis="1 0 0" range="-0.45 0.45" />
+          <geom name="left_hip_roll_geom" type="mesh" mesh="hip_roll" pos="0 0 0" mass="0.012" material="accent_orange" />
+          <geom name="left_hip_cap_geom" type="mesh" mesh="hip_roll_cap" pos="0 0.0010 0" mass="0.001" material="shell_white" />
+          <body name="left_upper_leg" pos="0 0.0120 -0.010">
+            <joint name="left_hip_pitch" type="hinge" pos="0 0 0" axis="0 1 0" range="-1.15 1.15" />
+            <geom name="left_thigh_inner_geom" type="mesh" mesh="part_12" pos="0 -0.0110 0" euler="3.14159 0 0" mass="0.004" material="petg_dark" />
+            <geom name="left_thigh_outer_geom" type="mesh" mesh="part_12_out_left" pos="0 0.0110 0" euler="3.14159 0 0" mass="0.006" material="shell_white" />
+            <geom name="servo_left_hip_pitch" type="mesh" mesh="hd1910_dummy_body" pos="0 0 -0.008" mass="0.012" material="tpu_black" />
+            <geom name="servo_left_knee" type="mesh" mesh="hd1910_dummy_body" pos="0 0 -0.028" mass="0.012" material="tpu_black" />
+            <body name="left_calf_body" pos="0 0 -0.036">
+              <joint name="left_knee" type="hinge" pos="0 0 0" axis="0 1 0" range="-1.35 1.35" />
+              <geom name="leftcalf_geom" type="mesh" mesh="calf_link" mass="0.016" material="petg_dark" />
+              <geom name="servoleft_ankle" type="mesh" mesh="hd1910_dummy_body" pos="0 0 -0.025" mass="0.012" material="tpu_black" />
+              <body name="leftfoot_body" pos="0 0 -0.042">
+                <joint name="leftankle" type="hinge" pos="0 0 0" axis="0 1 0" range="-0.785 0.785" />
+                <geom name="ankle_linkleftgeom" type="mesh" mesh="ankle_linkleft" mass="0.022" material="accent_orange" />
+                <geom name="ankle_axisleftgeom" type="mesh" mesh="ankle_axis" pos="0 0.0162 0" mass="0.001" material="metal_silver" />
+                <geom name="duck_soleleft_geom" type="mesh" mesh="duck_sole_tpu" pos="0 0 -0.0125" mass="0.014" material="tpu_black" />
+                <geom name="left_foot_col" type="box" size="0.027 0.020 0.008" pos="0.007 0 -0.0085" mass="0.010" rgba="1 1 1 0" class="collision" />
+              </body>
+            </body>
           </body>
-          <body name="R_thigh_inner" pos="0.000000 -0.005300 -0.052000" euler="0.00000 0.00000 0.00000">
-            <joint name="R_thigh_inner_joint" type="hinge" pos="0 0 0" axis="0 1 0" range="-1.2 1.2" />
-            <geom name="R_thigh_inner_geom" type="mesh" mesh="part_12" mass="0.004" rgba="0.18 0.20 0.24 1" />
-            <body name="R_thigh_outer" pos="0.000000 -0.017900 0.042000" euler="0.00000 0.00000 0.00000">
-              <geom name="R_thigh_outer_geom" type="mesh" mesh="part_12_out_right" mass="0.006" rgba="0.94 0.95 0.96 1" />
-            </body>
-            <body name="servo_22_R_pitch" pos="0.000000 -0.008200 0.042000" euler="1.57080 0.00000 -1.57080">
-              <geom name="servo_22_R_pitch_geom" type="mesh" mesh="hd1910_dummy_body" mass="0.012" rgba="0.15 0.16 0.18 1" />
-            </body>
-            <body name="servo_23_R_knee" pos="0.000000 -0.008200 0.000000" euler="1.57080 0.00000 1.57080">
-              <geom name="servo_23_R_knee_geom" type="mesh" mesh="hd1910_dummy_body" mass="0.012" rgba="0.15 0.16 0.18 1" />
-            </body>
-            <body name="R_calf" pos="0.000000 -0.021700 0.000000" euler="3.14159 0.00000 0.00000">
-              <joint name="R_calf_joint" type="hinge" pos="0 0 0" axis="0 1 0" range="-1.2 1.2" />
-              <geom name="R_calf_geom" type="mesh" mesh="calf_link" mass="0.016" rgba="0.94 0.95 0.96 1" />
-            </body>
-            <body name="servo_24_R_ankle" pos="0.000000 -0.008200 -0.042000" euler="-1.57080 0.00000 -1.57080">
-              <geom name="servo_24_R_ankle_geom" type="mesh" mesh="hd1910_dummy_body" mass="0.012" rgba="0.15 0.16 0.18 1" />
-            </body>
-            <body name="R_ankle_foot" pos="0.000000 -0.008200 -0.042000" euler="0.00000 0.00000 0.00000">
-              <joint name="R_ankle_foot_joint" type="hinge" pos="0 0 0" axis="0 1 0" range="-1.2 1.2" />
-              <geom name="R_ankle_foot_geom" type="mesh" mesh="ankle_link_right" mass="0.022" rgba="0.92 0.42 0.12 1" />
-              <body name="R_sole_tpu" pos="0.000000 0.000000 -0.012500" euler="0.00000 0.00000 0.00000">
-                <geom name="R_sole_tpu_geom" type="mesh" mesh="duck_sole_tpu" mass="0.014" rgba="0.85 0.45 0.55 1" />
-                <geom name="R_sole_tpu_col" type="box" size="0.027 0.020 0.008" pos="0.007 0 -0.0085" rgba="1 1 1 0" class="collision" />
+        </body>
+      </body>
+      <body name="right_hip_yaw_body" pos="0.006 -0.0180 -0.025">
+        <joint name="right_hip_yaw" type="hinge" pos="0 0 0" axis="0 0 1" range="-0.785 0.785" />
+        <geom name="hip_holder_right_geom" type="mesh" mesh="hip_holder_right" pos="0 0 -0.012" mass="0.014" material="petg_dark" />
+        <geom name="combine_11_right_geom" type="mesh" mesh="combine_11" pos="0 0 -0.002" mass="0.004" material="petg_dark" />
+        <geom name="servo_right_hip_roll" type="mesh" mesh="hd1910_dummy_body" pos="0 0 0" mass="0.012" material="tpu_black" />
+        <body name="right_hip_roll_body" pos="0 -0.0140 -0.014">
+          <joint name="right_hip_roll" type="hinge" pos="0 0 0" axis="1 0 0" range="-0.45 0.45" />
+          <geom name="right_hip_roll_geom" type="mesh" mesh="hip_roll" pos="0 0 0" mass="0.012" material="accent_orange" />
+          <geom name="right_hip_cap_geom" type="mesh" mesh="hip_roll_cap" pos="0 -0.0010 0" mass="0.001" material="shell_white" />
+          <body name="right_upper_leg" pos="0 -0.0120 -0.010">
+            <joint name="right_hip_pitch" type="hinge" pos="0 0 0" axis="0 1 0" range="-1.15 1.15" />
+            <geom name="right_thigh_inner_geom" type="mesh" mesh="part_12" pos="0 0.0110 0" euler="3.14159 0 0" mass="0.004" material="petg_dark" />
+            <geom name="right_thigh_outer_geom" type="mesh" mesh="part_12_out_right" pos="0 -0.0110 0" euler="3.14159 0 0" mass="0.006" material="shell_white" />
+            <geom name="servo_right_hip_pitch" type="mesh" mesh="hd1910_dummy_body" pos="0 0 -0.008" mass="0.012" material="tpu_black" />
+            <geom name="servo_right_knee" type="mesh" mesh="hd1910_dummy_body" pos="0 0 -0.028" mass="0.012" material="tpu_black" />
+            <body name="right_calf_body" pos="0 0 -0.036">
+              <joint name="right_knee" type="hinge" pos="0 0 0" axis="0 1 0" range="-1.35 1.35" />
+              <geom name="rightcalf_geom" type="mesh" mesh="calf_link" mass="0.016" material="petg_dark" />
+              <geom name="servoright_ankle" type="mesh" mesh="hd1910_dummy_body" pos="0 0 -0.025" mass="0.012" material="tpu_black" />
+              <body name="rightfoot_body" pos="0 0 -0.042">
+                <joint name="rightankle" type="hinge" pos="0 0 0" axis="0 1 0" range="-0.785 0.785" />
+                <geom name="ankle_linkrightgeom" type="mesh" mesh="ankle_linkright" mass="0.022" material="accent_orange" />
+                <geom name="ankle_axisrightgeom" type="mesh" mesh="ankle_axis" pos="0 -0.0162 0" mass="0.001" material="metal_silver" />
+                <geom name="duck_soleright_geom" type="mesh" mesh="duck_sole_tpu" pos="0 0 -0.0125" mass="0.014" material="tpu_black" />
+                <geom name="right_foot_col" type="box" size="0.027 0.020 0.008" pos="0.007 0 -0.0085" mass="0.010" rgba="1 1 1 0" class="collision" />
               </body>
             </body>
           </body>
@@ -204,19 +162,25 @@
     </body>
   </worldbody>
   <actuator>
-    <motor name="neck_pitch_joint_joint" joint="neck_pitch_joint_joint" gear="1" />
-    <motor name="head_yaw_u_joint" joint="head_yaw_u_joint" gear="1" />
-    <motor name="head_bracket_top_joint" joint="head_bracket_top_joint" gear="1" />
-    <motor name="head_lower_jaw_joint" joint="head_lower_jaw_joint" gear="1" />
-    <motor name="L_hip_holder_joint" joint="L_hip_holder_joint" gear="1" />
-    <motor name="L_hip_roll_arm_joint" joint="L_hip_roll_arm_joint" gear="1" />
-    <motor name="L_thigh_inner_joint" joint="L_thigh_inner_joint" gear="1" />
-    <motor name="L_calf_joint" joint="L_calf_joint" gear="1" />
-    <motor name="L_ankle_foot_joint" joint="L_ankle_foot_joint" gear="1" />
-    <motor name="R_hip_holder_joint" joint="R_hip_holder_joint" gear="1" />
-    <motor name="R_hip_roll_arm_joint" joint="R_hip_roll_arm_joint" gear="1" />
-    <motor name="R_thigh_inner_joint" joint="R_thigh_inner_joint" gear="1" />
-    <motor name="R_calf_joint" joint="R_calf_joint" gear="1" />
-    <motor name="R_ankle_foot_joint" joint="R_ankle_foot_joint" gear="1" />
+    <position name="left_hip_yaw" joint="left_hip_yaw" kp="12.0" kv="0.45" forcerange="-1.6 1.6" />
+    <position name="left_hip_roll" joint="left_hip_roll" kp="12.0" kv="0.45" forcerange="-1.6 1.6" />
+    <position name="left_hip_pitch" joint="left_hip_pitch" kp="12.0" kv="0.45" forcerange="-1.6 1.6" />
+    <position name="left_knee" joint="left_knee" kp="12.0" kv="0.45" forcerange="-1.6 1.6" />
+    <position name="left_ankle" joint="left_ankle" kp="12.0" kv="0.45" forcerange="-1.6 1.6" />
+    <position name="neck_pitch" joint="neck_pitch" kp="12.0" kv="0.45" forcerange="-1.6 1.6" />
+    <position name="head_pitch" joint="head_pitch" kp="12.0" kv="0.45" forcerange="-1.6 1.6" />
+    <position name="head_yaw" joint="head_yaw" kp="12.0" kv="0.45" forcerange="-1.6 1.6" />
+    <position name="head_roll" joint="head_roll" kp="12.0" kv="0.45" forcerange="-1.6 1.6" />
+    <position name="jaw_pitch" joint="jaw_pitch" kp="12.0" kv="0.45" forcerange="-1.6 1.6" />
+    <position name="right_hip_yaw" joint="right_hip_yaw" kp="12.0" kv="0.45" forcerange="-1.6 1.6" />
+    <position name="right_hip_roll" joint="right_hip_roll" kp="12.0" kv="0.45" forcerange="-1.6 1.6" />
+    <position name="right_hip_pitch" joint="right_hip_pitch" kp="12.0" kv="0.45" forcerange="-1.6 1.6" />
+    <position name="right_knee" joint="right_knee" kp="12.0" kv="0.45" forcerange="-1.6 1.6" />
+    <position name="right_ankle" joint="right_ankle" kp="12.0" kv="0.45" forcerange="-1.6 1.6" />
   </actuator>
+  <sensor>
+    <gyro name="imu_gyro" site="imu_site" />
+    <accelerometer name="imu_acc" site="imu_site" />
+    <framequat name="imu_quat" objtype="site" objname="imu_site" />
+  </sensor>
 </mujoco>

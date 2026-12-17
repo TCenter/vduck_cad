@@ -34,3 +34,6 @@ vduck_cad/
 本项目所有 3D 模型均采用 **[CC BY-NC-SA 4.0](https://creativecommons.org)** 协议发布：
 * **允许**：个人学习、非商业 3D 打印制作、基于接口尺寸的开源二创（需保留署名并以相同协议分享）。
 * **严禁**：未经作者书面授权，打印售卖本模型零件、整机套件或修改后的衍生商业产品。
+
+官方标准英文协议页：**[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)** 
+官方简体中文协议页：**[署名—非商业性使用—相同方式共享 4.0 协议国际版 Deed](https://creativecommons.org//licenses/by-nc-sa/4.0/deed.zh-hans)**
